@@ -608,3 +608,70 @@ hr {
     }
     .aula small { font-size: 10px; }
 }
+
+
+/* ==========================================================
+   PADRONIZAÇÃO PARA PC (a partir de 701 px)
+   O conteúdo fica na mesma largura das outras páginas (1100 px)
+   e as duas tabelas ficam uma embaixo da outra, cada uma com
+   a largura toda, para os nomes das matérias não espremerem.
+   O celular continua usando as regras de cima (max-width: 700px).
+   ========================================================== */
+@media (min-width: 701px) {
+
+    .grade {
+        padding-top: 24px;
+    }
+
+    .info-aluno {
+        padding: 0;
+    }
+
+    .container-topo {
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: 24px;
+        padding: 16px 0 8px;
+        margin-top: 0;
+    }
+
+    .grupo-esquerda,
+    .grupo-direita {
+        width: 320px;
+        padding: 0;
+    }
+
+    hr {
+        margin: 24px 0;
+    }
+
+    .painel-matriculas-creditos {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 24px;
+        margin: 0 0 24px;
+        padding: 0;
+    }
+
+    .card-total-creditos {
+        flex-shrink: 0;
+    }
+
+    .painel-tabelas {
+        flex-direction: column;
+        gap: 32px;
+        margin: 0;
+        padding: 28px;
+        border-radius: 12px;
+    }
+}
+
+/* Matérias do Curso: professor em uma linha própria, embaixo do nome */
+#corpoMaterias td small {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: normal;
+    opacity: 0.85;
+}

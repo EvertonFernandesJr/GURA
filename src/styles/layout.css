@@ -1,0 +1,43 @@
+/* ==========================================================
+   GURA - LAYOUT PADRAO DAS PAGINAS INTERNAS
+   Carregar DEPOIS do CSS da pagina.
+   Define a largura maxima do conteudo e o rodape.
+   ========================================================== */
+
+:root {
+    --page-max: 1100px;      /* mesma largura da pagina de Noticias */
+    --page-gutter: 24px;     /* margem lateral minima */
+}
+
+/* rodape sempre no fim da tela, mesmo com pouco conteudo */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body > main {
+    flex: 1 0 auto;
+}
+
+.site-footer {
+    flex-shrink: 0;
+    margin-top: 24px;
+    padding: 12px;
+    color: #c4d0d5;
+    background: #142d3d;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 0.75rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* largura padrao do conteudo */
+.pagina {
+    width: min(var(--page-max), calc(100% - 2 * var(--page-gutter)));
+    margin-left: auto;
+    margin-right: auto;
+}

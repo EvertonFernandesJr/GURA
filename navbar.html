@@ -23,7 +23,7 @@
     </a>
  
     <nav class="navbar-menu">
-      <a href="./index.html">Inicio</a>
+      <a href="./index.html">Início</a>
       <a href="./noticias.html" class="active">Notícias</a>
       <a href="./gerenciador-grade.html">Grade</a>
       <a href="./notas-professores.html">Professores</a>
@@ -50,52 +50,67 @@
   </header>
 
   <div class="modal-overlay" id="modalProfile">
-    <div class="modal-profile">
+    <div class="modal-profile" role="dialog" aria-modal="true" aria-labelledby="modalProfileTitle">
       <div class="modal-conteudo">
-        <div class="modal-close">
-          <button class="close-btn" id="closeBtn">&times;</button>
+        <div class="modal-cabecalho-perfil">
+          <h2 id="modalProfileTitle">Opções de perfil</h2>
+          <button class="close-btn" id="closeBtn" type="button" aria-label="Fechar">&times;</button>
         </div>
-        <h1>Opções de perfil</h1>
-        <form id="profileForm">
-          <label for="Sexo">Sexo:</label>
-          <select id="Sexo" name="Sexo">
-            <option value="masculino">Masculino</option>
-            <option value="feminino">Feminino</option>
-            <option value="outro">Outro</option>
-          </select>
-          <label for="Curso">Curso:</label>
-          <select id="Curso" name="Curso">
-            <option value="eng_comp">Eng. Comp</option>
-            <option value="eng_prod">Eng. Produção</option>
-            <option value="economia">Economia</option>
-            <option value="eng_quimica">Eng. Química</option>
-          </select>
-          <label for="Turno">Turno:</label>
-          <select id="Turno" name="Turno">
-            <option value="matutino">Matutino</option>
-            <option value="vespertino">Vespertino</option>
-            <option value="integral">Integral</option>
-            <option value="noturno">Noturno</option>
-          </select>
-          <label for="Periodo">Período:</label>
-          <select id="Periodo" name="Periodo">
-            <option value="1">1º</option>
-            <option value="2">2º</option>
-            <option value="3">3º</option>
-            <option value="4">4º</option>
-            <option value="5">5º</option>
-            <option value="6">6º</option>
-            <option value="7">7º</option>
-            <option value="8">8º</option>
-            <option value="9">9º</option>
-            <option value="10">10º</option>
-          </select>
+        <p class="modal-subtitulo">Esses dados definem a grade e os professores que aparecem para você.</p>
+
+        <form id="profileForm" class="perfil-form">
+          <div class="campo-perfil">
+            <label for="Sexo">Sexo</label>
+            <select id="Sexo" name="Sexo">
+              <option value="masculino">Masculino</option>
+              <option value="feminino">Feminino</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="campo-perfil">
+            <label for="Curso">Curso</label>
+            <select id="Curso" name="Curso">
+              <option value="eng_comp">Eng. Comp</option>
+              <option value="eng_prod">Eng. Produção</option>
+              <option value="economia">Economia</option>
+              <option value="eng_quimica">Eng. Química</option>
+            </select>
+          </div>
+
+          <div class="campo-perfil">
+            <label for="Turno">Turno</label>
+            <select id="Turno" name="Turno">
+              <option value="matutino">Matutino</option>
+              <option value="vespertino">Vespertino</option>
+              <option value="integral">Integral</option>
+              <option value="noturno">Noturno</option>
+            </select>
+          </div>
+
+          <div class="campo-perfil">
+            <label for="Periodo">Período</label>
+            <select id="Periodo" name="Periodo">
+              <option value="1">1º</option>
+              <option value="2">2º</option>
+              <option value="3">3º</option>
+              <option value="4">4º</option>
+              <option value="5">5º</option>
+              <option value="6">6º</option>
+              <option value="7">7º</option>
+              <option value="8">8º</option>
+              <option value="9">9º</option>
+              <option value="10">10º</option>
+            </select>
+          </div>
         </form>
-        <button class="save-btn" id="saveBtn">Salvar</button>
-        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+        <div class="modal-acoes-perfil">
+          <button class="save-btn" id="saveBtn" type="button">Salvar</button>
+        </div>
       </div>
     </div>
   </div>
- 
+
 </body>
 </html>

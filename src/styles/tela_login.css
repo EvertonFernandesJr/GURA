@@ -202,3 +202,50 @@
                 gap: 10px;
             }
         }
+        /* ==========================================
+           TELAS DE PC COM POUCA ALTURA
+           (ex.: 1920x1080 com escala de 125% no Windows,
+           em que sobram ~730 px de altura no navegador)
+           Deixa o cartão mais compacto para não precisar rolar.
+           ========================================== */
+        @media (min-width: 381px) and (max-height: 880px) {
+            body {
+                padding: 16px;
+            }
+
+            main {
+                padding: 32px 44px;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .intro {
+                margin-bottom: 20px;
+            }
+
+            form {
+                gap: 14px;
+            }
+
+            label {
+                gap: 6px;
+            }
+
+            input {
+                padding: 11px 14px;
+            }
+
+            button {
+                padding: 12px 18px;
+            }
+
+            .signup {
+                margin-top: 16px;
+            }
+        }

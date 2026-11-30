@@ -864,3 +864,134 @@ main {
     font-weight: bold;
 
 }
+
+
+/* ==========================================================
+   PADRONIZAÇÃO PARA PC (a partir de 701 px)
+   Troca os tamanhos em vw/vh por tamanhos fixos, para a página
+   ficar igual em qualquer monitor e caber em 1920x1080.
+   O celular continua usando as regras de cima (max-width: 700px).
+   ========================================================== */
+@media (min-width: 701px) {
+
+    main {
+        padding: 32px 0 0;
+    }
+
+    .titulo-pagina {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    .mensagem-professores {
+        padding: 20px 24px;
+        margin-bottom: 20px;
+    }
+
+    .professores-container {
+        gap: 24px;
+    }
+
+    .professor-card {
+        min-height: 0;
+        padding: 28px 32px;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    /* setas encostadas na borda do cartão, sem cobrir o conteúdo */
+    .seta-carrossel {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 1.2rem;
+    }
+
+    .seta-anterior {
+        left: -22px;
+    }
+
+    .seta-proximo {
+        right: -22px;
+    }
+
+    .dados-prof {
+        min-height: 0;
+        gap: 32px;
+    }
+
+    .foto-prof {
+        width: 150px;
+        height: 180px;
+    }
+
+    .info-prof {
+        font-size: 1.25rem;
+        gap: 8px;
+    }
+
+    .avaliacoes {
+        gap: 24px;
+        margin-top: 24px;
+    }
+
+    .avaliacao,
+    .sua-nota {
+        min-height: 0;
+        padding: 20px 24px;
+    }
+
+    .avaliacao h3,
+    .sua-nota h3 {
+        font-size: 1.2rem;
+        margin-bottom: 14px;
+    }
+
+    .avaliacao ul {
+        padding-left: 20px;
+    }
+
+    .avaliacao li {
+        font-size: 1rem;
+        margin-bottom: 12px;
+    }
+
+    .grupo-estrelas {
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .label-nota {
+        font-size: 1rem;
+        min-width: 110px;
+    }
+
+    .estrela {
+        width: 24px;
+        height: 24px;
+    }
+
+    .valor-nota {
+        font-size: 1rem;
+        margin-left: 6px;
+        min-width: 40px;
+    }
+
+    .acoes-nota {
+        gap: 20px;
+        margin: 8px 0 0;
+    }
+
+    .btn-enviar-nota {
+        font-size: 1rem;
+    }
+
+    .btn-limpar-nota {
+        font-size: 0.95rem;
+    }
+
+    .toast {
+        padding: 12px 20px;
+    }
+}

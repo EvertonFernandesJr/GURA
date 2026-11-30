@@ -203,15 +203,15 @@ body {
 
 .modal-profile {
   display: flex;
-  width: 450px;
-  padding: 22px 25px;
+  width: min(480px, calc(100vw - 32px));
   overflow: hidden;
   border-radius: 12px;
   background-color: var(--color-bg-surface);
-  box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 20px 50px rgba(16, 24, 43, 0.25);
   animation: aparecer 0.2s ease;
 }
 
+/* regra antiga, usada também pelas janelas da página de Grade */
 .modal-conteudo{
   width: 100%;
   box-sizing: border-box;
@@ -220,18 +220,121 @@ body {
   padding: 20px;
   border-radius: 8px;
 }
-.modal-conteudo .close-btn {
-  display: block;
-  margin: 8px 0 16px auto; /* top/right/bottom/left: auto empurra para a direita */
-  background: transparent;
+
+/* janela de perfil */
+.modal-profile .modal-conteudo {
+  padding: 24px 28px 28px;
+  font-family: var(--font-body);
+  color: var(--color-text-main);
+}
+
+.modal-cabecalho-perfil {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal-cabecalho-perfil h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.modal-profile .close-btn {
+  width: 32px;
+  height: 32px;
+  margin: 0;
   border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
 }
- 
 
- 
+.modal-profile .close-btn:hover {
+  background: var(--color-bg-main);
+  color: var(--color-text-main);
+}
+
+.modal-subtitulo {
+  margin: 12px 0 20px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.perfil-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.campo-perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-perfil label {
+  color: var(--color-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.campo-perfil select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.campo-perfil select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(201, 138, 43, 0.16);
+}
+
+.modal-acoes-perfil {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.modal-profile .save-btn {
+  padding: 11px 28px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.modal-profile .save-btn:hover {
+  background-color: var(--color-primary-soft);
+}
+
+@media (max-width: 420px) {
+  .perfil-form {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ===== CONTEXTO / PREVIEW ===== */
 .preview-note {
   max-width: 760px;
@@ -279,4 +382,8 @@ body {
     text-align: center;
     font-size: 14px;
   }
+}
+/* Esconde a página enquanto o authGuard.js confere a sessão */
+html.verificando-sessao body {
+  visibility: hidden;
 }

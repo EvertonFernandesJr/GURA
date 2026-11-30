@@ -6,271 +6,225 @@
     box-sizing: border-box;
 }
 
-html,
 body {
-    width: 100%;
-    height: 100%;
     background-color: var(--color-bg-main);
-}
-
-body {
-    overflow-y: auto;
-    font-family: Arial, sans-serif;
+    font-family: var(--font-body);
+    color: var(--color-text-main);
 }
 
 /* ========================================
-   ÁREA DE BOAS-VINDAS
+   GRADE DA PÁGINA (PC)
+   esquerda: boas-vindas + resumo
+   direita: notícias
 ======================================== */
 
-.main {
-    width: 100%;
-    min-height: 46.1vh;
+.inicio {
     display: grid;
-    /* two equal columns: left (welcome) and right (news) */
-    grid-template-columns: 1fr 1fr;
-    gap: 3vw;
-    position: relative; /* positioning context for absolute news-box */
-    /* no extra padding here; news-box will be positioned to the right half */
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px;
+    align-items: start;
+    padding-top: 32px;
 }
 
+.inicio-coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
 
-/* Texto Bem Vindo */
+/* cartão padrão */
+.welcome-box,
+.course-box,
+.news-box {
+    background-color: var(--color-bg-surface);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    padding: 28px;
+}
+
+/* ========================================
+   BOAS-VINDAS
+======================================== */
 
 .welcome-box {
-    background-color: var(--color-bg-surface);
-    width: auto;
-    height: 23vh;
-    margin: 4.8vh 2.4vw 0 2.4vw ;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    box-shadow: 0px 4px 15px -3px rgba(0, 0, 0, 0.2);
-    
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-soft));
+    color: var(--color-text-on-primary);
 }
 
 .welcome-box h1 {
-    color: var(--color-text-main);
-
-    font-family: monospace;
-
-    font-size: 5.7vw;
-    line-height: 0.98;
-
-    font-weight: 900;
-
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 10px;
 }
 
-.course-box{
-    background-color: var(--color-bg-surface);
-    width: auto;
-    height: 55vh;
-    margin: 4.8vh 2.4vw 0 2.4vw ;
-    display: flex;
-    justify-items: left;
-    border-radius: 10px;
-    box-shadow: 0px 4px 15px -3px rgba(0, 0, 0, 0.2);
+.welcome-box p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0.85;
 }
-
-.course-box h2 {
-    color: var(--color-text-main);
-
-    font-family: monospace;
-
-    font-size: 2.7vw;
-    line-height: 0.98;
-
-    font-weight: 600;
-
-}
-
 
 /* ========================================
-   INFORMAÇÕES DO CURSO
+   RESUMO DO ALUNO
 ======================================== */
 
-.course-info {
-    width: 31vw;
-
-    margin-top: 5.8vh;
-    margin-left: 2.4vw;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 4.3vh;
-
+.course-box h2,
+.news-box h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f1f5f9;
 }
 
-.course-info li {
-    font-size: 2.3vw;
-    margin-left: 4.4vw;
+#profileMissingMessage {
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+#studentSummary {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .info-item {
     display: flex;
-    align-items: center;
-    white-space: nowrap;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
 }
 
 .info-label {
-    color: var(--color-secondary);
-
-    font-size: 2.85vw;
-    font-weight: bold;
-
-    margin-right: 0.8vw;
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    min-width: 72px;
 }
 
 .info-value {
     color: var(--color-text-main);
-
-    font-size: 2.45vw;
-    font-weight: bold;
+    font-size: 1rem;
+    font-weight: 600;
 }
 
-.news-box{
-    position: absolute;
-    top: 4.8vh; 
-    left: 50%; 
-    box-sizing: border-box;
-    width: calc(50% - 2.4vw); 
-    padding: 0.8vh 1.2vw;
+/* ========================================
+   NOTÍCIAS
+======================================== */
+
+.news-box {
     display: flex;
     flex-direction: column;
-    gap: 1.5vh;
-    bottom: 4.8vh;
-    border-radius: 10px;
-    z-index: 5;
-}
-.news-box h1{
-    color: var(--color-accent);
+    gap: 12px;
 }
 
-/* Caixas */
-
-.content-box {
-    position: relative;
-    z-index: 1;
-
-    margin: 0;
-    width: 100%;
-
-    flex: 1 1 0;
-    min-height: 0; 
-
-    background-color: var(--color-bg-surface);
-    border-radius: 8px;
-    box-shadow: 0px 4px 15px -3px rgba(0, 0, 0, 0.2);
+.news-box h2 {
+    margin-bottom: 4px;
 }
 
-@media (max-width: 900px) {
-    .main {
-        grid-template-columns: 1fr;
-        padding-right: 0;
-    }
-
-    .news-box {
-        position: static;
-        width: 100%;
-        margin: 1.5vh 2.4vw 0 2.4vw;
-    }
-
-    .course-box {
-        margin: 4.8vh 2.4vw 0 2.4vw;
-    }
-}
-/* ==========================================
-   ESTILOS DA CAIXA DE NOTÍCIAS (.news-box)
-   ================================---------- */
-.news-box {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  margin-top: 20px;
-}
-
-.news-box h1 {
-  font-size: 1.25rem;
-  color: #0f172a;
-  margin-bottom: 16px;
-  border-bottom: 2px solid #f1f5f9;
-  padding-bottom: 8px;
-  font-weight: 700;
-}
-
-/* As 3 caixas de conteúdo */
 .news-box .content-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 14px 16px;
-  margin-bottom: 12px;
-  transition: all 0.2s ease;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.news-box .content-box:last-child {
-  margin-bottom: 0;
+.news-box .content-box:empty {
+    display: none;
 }
 
 .news-box .content-box:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 /* Cabeçalho interno do card (Título + Data) */
 .news-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
 }
 
 .news-box .content-box h3 {
-  font-size: 0.95rem;
-  color: #1e293b;
-  margin: 0;
-  font-weight: 600;
-  line-height: 1.3;
+    font-size: 0.95rem;
+    color: #1e293b;
+    font-weight: 600;
+    line-height: 1.3;
 }
 
 .news-date {
-  font-size: 0.75rem;
-  color: #64748b;
-  background: #e2e8f0;
-  padding: 2px 6px;
-  border-radius: 4px;
-  white-space: nowrap;
-  font-weight: 500;
+    font-size: 0.75rem;
+    color: #64748b;
+    background: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    font-weight: 500;
 }
 
-/* Texto do corpo da notícia */
 .news-text {
-  font-size: 0.85rem;
-  color: #475569;
-  line-height: 1.45;
-  margin: 0 0 8px 0;
+    font-size: 0.85rem;
+    color: #475569;
+    line-height: 1.45;
+    margin: 0 0 8px 0;
 }
 
-/* Botão Ler Mais */
 .btn-ler-mais {
-  color: #2563eb;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.85rem;
-  display: inline-block;
-  margin-left: 4px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+    margin-left: 4px;
 }
 
 .btn-ler-mais:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
-/* Autor da notícia */
 .news-author {
-  font-size: 0.75rem;
-  color: #94a3b8;
-  font-style: italic;
-  display: block;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-style: italic;
+    display: block;
+}
+
+/* ========================================
+   CELULAR / TELAS ESTREITAS
+   uma coluna só: boas-vindas, resumo, notícias
+======================================== */
+
+@media (max-width: 900px) {
+    .inicio {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding-top: 20px;
+    }
+
+    .inicio-coluna {
+        gap: 16px;
+    }
+
+    .welcome-box,
+    .course-box,
+    .news-box {
+        padding: 20px;
+    }
+
+    .welcome-box h1 {
+        font-size: 1.8rem;
+    }
 }
