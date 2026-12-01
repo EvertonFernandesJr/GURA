@@ -525,7 +525,7 @@
 
      if (!aluno) {
          aluno = { id: "anonimo", email: "", nome: "", curso: "eng_comp", periodo: 1, turno: "matutino" };
-         avisoInicial = "Não encontrei os dados do aluno no localStorage. Exibindo Engenharia da Computação, 1º período, matutino.";
+         avisoInicial = "Preencha seu perfil (clique na sua foto, no canto superior direito) para ver a grade do seu curso. Por enquanto, mostrando Engenharia da Computação, 1º período, matutino.";
      }
 
      slots = GRADES_HORARIO[aluno.turno];

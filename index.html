@@ -1,10 +1,11 @@
-  <!doctype html>
-  <html lang="pt-BR">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!doctype html>
+<html lang="pt-BR" class="verificando-sessao">
+<head>
+    <script type="module" src="/src/services/authGuard.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-      <title>GURA | Início do aluno</title>
+    <title>GURA | Início do aluno</title>
     <meta name="description" content="GURA: grade universitária e review acadêmico. Veja suas notícias, avalie professores e monte sua grade horária.">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#0b2e59">
@@ -17,74 +18,70 @@
     <meta property="og:image" content="./og-image.png">
     <meta name="twitter:card" content="summary_large_image">
 
-      <link rel="stylesheet" href="/src/styles/index_style.css">
-      <script type="module" src="/src/services/profileModal.js"></script>
-      <script type="module" src="/src/services/injectNavbar.js"></script>
-      <script type="module" src="/src/services/mainPage.js"></script>
-      <script type="module" src="/src/services/newsLoader.js"></script>
-      
-  <link rel="stylesheet" href="/src/styles/navbar.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/src/styles/index_style.css">
+    <link rel="stylesheet" href="/src/styles/navbar.css">
+    <link rel="stylesheet" href="/src/styles/layout.css">
+
+    <script type="module" src="/src/services/profileModal.js"></script>
+    <script type="module" src="/src/services/injectNavbar.js"></script>
+    <script type="module" src="/src/services/mainPage.js"></script>
+    <script type="module" src="/src/services/newsLoader.js"></script>
 </head>
 
-  <body>
-      <script>
-        try {
-          const session = JSON.parse(localStorage.getItem('authSession'));
-          if (!session || Date.now() > session.expiresAt) {
-            window.location.href = 'login.html';
-          }
-        } catch (e) {
-          window.location.href = 'login.html';
-        }
-      </script>
+<body>
+    <!-- NAVBAR -->
+    <div id="header-nav"></div>
 
-      <!-- NAVBAR -->
-      <div id="header-nav"></div>
-      <!-- CONTEÚDO -->
-      <main>
-        <!-- ÁREA DE BOAS-VINDAS -->
-        <section class="main">
-          <div class="welcome-column">
-            <div class="welcome-box">
-              <h1>Bem Vindo!</h1>
-            </div>
+    <!-- CONTEÚDO -->
+    <main class="pagina inicio">
 
-            <div class="course-box">
-              <div class="course-info" id="courseInfo">
-                <h2>Resumo do Aluno</h2>
-                <p id="profileMissingMessage" hidden>
-                  Coloque suas informações no seu perfil antes de continuar!
-                </p>
-                <div id="studentSummary">
-                  <div class="info-item">
-                    <li class="info-label">Curso:</li>
-                    <span class="info-value" id="curso"></span>
-                  </div>
+        <!-- COLUNA ESQUERDA: boas-vindas + resumo -->
+        <div class="inicio-coluna">
+            <section class="welcome-box">
+                <h1>Bem-vindo!</h1>
+                <p>Acompanhe sua grade, avalie professores e veja as novidades do GURA.</p>
+            </section>
 
-                  <div class="info-item">
-                    <li class="info-label">Período:</li>
-                    <span class="info-value" id="periodo"></span>
-                  </div>
-
-                  <div class="info-item">
-                    <li class="info-label">Turno:</li>
-                    <span class="info-value" id="turno"></span>
-                  </div>
+            <section class="course-box">
+                <div class="course-info" id="courseInfo">
+                    <h2>Resumo do aluno</h2>
+                    <p id="profileMissingMessage" hidden>
+                        Coloque suas informações no seu perfil antes de continuar!
+                    </p>
+                    <ul id="studentSummary">
+                        <li class="info-item">
+                            <span class="info-label">Curso:</span>
+                            <span class="info-value" id="curso"></span>
+                        </li>
+                        <li class="info-item">
+                            <span class="info-label">Período:</span>
+                            <span class="info-value" id="periodo"></span>
+                        </li>
+                        <li class="info-item">
+                            <span class="info-label">Turno:</span>
+                            <span class="info-value" id="turno"></span>
+                        </li>
+                    </ul>
                 </div>
-              </div>
-              
-              <div class="news-box">
-                  <h1>Notícias</h1>
-                  <div class="content-box"></div>
-                  <div class="content-box"></div>
-                  <div class="content-box"></div>
-              </div>
-            </div>
-          </section>
-          
-      </main>
-    </body>
-  </html>
+            </section>
+        </div>
+
+        <!-- COLUNA DIREITA: notícias -->
+        <section class="news-box">
+            <h2>Notícias</h2>
+            <div class="content-box"></div>
+            <div class="content-box"></div>
+            <div class="content-box"></div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 GURA</p>
+    </footer>
+</body>
+</html>

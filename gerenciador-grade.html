@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="verificando-sessao">
 <head>
+    <script type="module" src="/src/services/authGuard.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gerenciador de Grade Horária | GURA</title>
@@ -17,12 +18,15 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="/src/styles/gerenciador-grade.css">
     <link rel="stylesheet" href="/src/styles/navbar.css">
+    <link rel="stylesheet" href="/src/styles/layout.css">
     <script type="module" src="/src/services/gerenciador-grade.js"></script>
     <script type="module" src="/src/services/profileModal.js"></script>
     <script type="module" src="/src/services/injectNavbar.js"></script>
 </head>
 <body>
     <div id="header-nav"></div>
+
+    <main class="pagina grade">
 
     <!-- DADOS DO ALUNO (preenchidos via localStorage) -->
     <div class="info-aluno" id="infoAluno">
@@ -37,7 +41,7 @@
         <div class="grupo-esquerda">
             <div class="periodo-card">
                 <div class="periodo-texto">
-                    <strong>Periodo da Matrícula</strong>
+                    <strong>Período de matrícula</strong>
                     <span id="labelMatricula">Não definido</span>
                 </div>
                 <button class="btn-editar-modal" onclick="abrirModalId('modalMatricula')">✏️</button>
@@ -45,7 +49,7 @@
 
             <div class="periodo-card">
                 <div class="periodo-texto">
-                    <strong>Periodo de Planejado</strong>
+                    <strong>Período planejado</strong>
                     <span id="labelPlanejado">Não definido</span>
                 </div>
                 <button class="btn-editar-modal" onclick="abrirModalId('modalPlanejado')">✏️</button>
@@ -55,7 +59,7 @@
         <div class="grupo-direita">
             <div class="periodo-card">
                 <div class="periodo-texto">
-                    <strong>Periodo de Atual</strong>
+                    <strong>Período atual</strong>
                     <span id="labelAtual">Não definido</span>
                 </div>
                 <button class="btn-editar-modal" onclick="abrirModalId('modalAtual')">✏️</button>
@@ -63,7 +67,7 @@
 
             <div class="periodo-card">
                 <div class="periodo-texto">
-                    <strong>Periodo de Alteração</strong>
+                    <strong>Período de alteração</strong>
                     <span id="labelAlteracao">Não definido</span>
                 </div>
                 <button class="btn-editar-modal" onclick="abrirModalId('modalAlteracao')">✏️</button>
@@ -128,6 +132,12 @@
             </div>
         </div>
     </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 GURA</p>
+    </footer>
 
     <!-- Modal Alterar Matéria de Aula -->
     <div id="modal" class="modal">

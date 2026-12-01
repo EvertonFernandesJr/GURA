@@ -173,7 +173,7 @@ function htmlCard(professor) {
                             type="button"
                             class="btn-enviar-nota"
                         >
-                            De sua nota
+                            Dê sua nota
                         </button>
 
                         <button
